@@ -34,91 +34,65 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // ── Hospital Admins (50 hospitals = 50 admins) ─────────────────
-        $hospitalAdminNames = [
-            'KNH Admin', 'Nairobi West Admin', 'Aga Khan Admin', 'MTRH Admin', 'Coast General Admin',
-            'Kisumu Med Admin', 'Kenyatta Admin', 'Nakuru Admin', 'Machakos Admin', 'Embu Admin',
-            'Meru Admin', 'Nyeri Admin', 'Thika Admin', 'Eldoret Admin', 'Kitale Admin',
-            'Kakamega Admin', 'Bungoma Admin', 'Busia Admin', 'Kisii Admin', 'Migori Admin',
-            'Homa Bay Admin', 'Siaya Admin', 'Vihiga Admin', 'Trans Nzoia Admin', 'Uasin Gishu Admin',
-            'Elgeyo Admin', 'Baringo Admin', 'Laikipia Admin', 'Samburu Admin', 'Isiolo Admin',
-            'Marsabit Admin', 'Garissa Admin', 'Wajir Admin', 'Mandera Admin', 'Tana River Admin',
-            'Lamu Admin', 'Kilifi Admin', 'Kwale Admin', 'Mombasa Admin', 'Taita Taveta Admin',
-            'Makueni Admin', 'Kitui Admin', 'Kajiado Admin', 'Narok Admin', 'Kericho Admin',
-            'Bomet Admin', 'Nyamira Admin', 'Muranga Admin', 'Kiambu Admin', 'Kirinyaga Admin'
-        ];
-        
-        $hospitalAdminEmails = [
-            'hospital@daktariconnect.co.ke', 'nwh@daktariconnect.co.ke', 'akh@daktariconnect.co.ke', 
-            'mtrh@daktariconnect.co.ke', 'coast@daktariconnect.co.ke', 'kisumu@daktariconnect.co.ke',
-            'kenyatta@daktariconnect.co.ke', 'nakuru@daktariconnect.co.ke', 'machakos@daktariconnect.co.ke',
-            'embu@daktariconnect.co.ke', 'meru@daktariconnect.co.ke', 'nyeri@daktariconnect.co.ke',
-            'thika@daktariconnect.co.ke', 'eldoret@daktariconnect.co.ke', 'kitale@daktariconnect.co.ke',
-            'kakamega@daktariconnect.co.ke', 'bungoma@daktariconnect.co.ke', 'busia@daktariconnect.co.ke',
-            'kisii@daktariconnect.co.ke', 'migori@daktariconnect.co.ke', 'homabay@daktariconnect.co.ke',
-            'siaya@daktariconnect.co.ke', 'vihiga@daktariconnect.co.ke', 'transnzoia@daktariconnect.co.ke',
-            'uasin@daktariconnect.co.ke', 'elgeyo@daktariconnect.co.ke', 'baringo@daktariconnect.co.ke',
-            'laikipia@daktariconnect.co.ke', 'samburu@daktariconnect.co.ke', 'isiolo@daktariconnect.co.ke',
-            'marsabit@daktariconnect.co.ke', 'garissa@daktariconnect.co.ke', 'wajir@daktariconnect.co.ke',
-            'mandera@daktariconnect.co.ke', 'tanariver@daktariconnect.co.ke', 'lamu@daktariconnect.co.ke',
-            'kilifi@daktariconnect.co.ke', 'kwale@daktariconnect.co.ke', 'mombasa2@daktariconnect.co.ke',
-            'taita@daktariconnect.co.ke', 'makueni@daktariconnect.co.ke', 'kitui@daktariconnect.co.ke',
-            'kajiado@daktariconnect.co.ke', 'narok@daktariconnect.co.ke', 'kericho@daktariconnect.co.ke',
-            'bomet@daktariconnect.co.ke', 'nyamira@daktariconnect.co.ke', 'muranga@daktariconnect.co.ke',
-            'kiambu@daktariconnect.co.ke', 'kirinyaga@daktariconnect.co.ke'
+        // ── Hospital Admins ───────────────────────────────────────
+        $hospitalAdmins = [
+            ['name' => 'KNH Admin',           'email' => 'hospital@daktariconnect.co.ke', 'phone' => '+254700000002'],
+            ['name' => 'Nairobi West Admin',   'email' => 'nwh@daktariconnect.co.ke',      'phone' => '+254700000003'],
+            ['name' => 'Aga Khan Admin',       'email' => 'akh@daktariconnect.co.ke',      'phone' => '+254700000004'],
+            ['name' => 'MTRH Admin',           'email' => 'mtrh@daktariconnect.co.ke',     'phone' => '+254700000005'],
+            ['name' => 'Coast General Admin',  'email' => 'coast@daktariconnect.co.ke',    'phone' => '+254700000006'],
         ];
 
         $createdAdmins = [];
-        for ($i = 0; $i < 50; $i++) {
-            $name = $hospitalAdminNames[$i % count($hospitalAdminNames)];
-            $email = $hospitalAdminEmails[$i % count($hospitalAdminEmails)];
-            $phone = '+2547000' . str_pad($i + 2, 5, '0', STR_PAD_LEFT);
-            
-            $adminUser = User::firstOrCreate(
-                ['email' => $email],
-                [
-                    'name'     => $name,
+        foreach ($hospitalAdmins as $ha) {
+            $createdAdmins[] = User::firstOrCreate(
+                ['email' => $ha['email']],
+                array_merge($ha, [
                     'password' => Hash::make('Hospital@1234'),
                     'role'     => 'hospital_admin',
                     'status'   => 'active',
-                    'phone'    => $phone,
-                ]
+                ])
             );
-            $createdAdmins[] = $adminUser;
         }
 
-        // ── 50 Patients ───────────────────────────────────────────
-        $patientNames = [
-            'Amina Hassan', 'John Kariuki', 'Mary Wambui', 'Peter Ochieng', 'Faith Njoki',
-            'Salim Hassan', 'Grace Muthoni', 'Brian Otieno', 'Lydia Achieng', 'James Mwangi',
-            'Christine Wanjiru', 'David Kamau', 'Naomi Chebet', 'Kevin Mutua', 'Esther Moraa',
-            'Samuel Kipchoge', 'Ruth Njambi', 'George Ouma', 'Agnes Wanjiku', 'Moses Kiprotich',
-            'Beatrice Adhiambo', 'Francis Njoroge', 'Mercy Akinyi', 'Patrick Kimani', 'Josephine Wafula',
-            'Charles Abuor', 'Alice Munyua', 'Henry Mwenda', 'Winnie Atieno', 'Robert Kamotho',
-            'Caroline Mueni', 'Victor Omondi', 'Peninah Wanjiku', 'Dennis Otieno', 'Lucy Mwende',
-            'Edwin Kipkorir', 'Catherine Wangari', 'Stephen Muchiri', 'Patricia Chepchumba', 'Alex Munene',
-            'Jane Wairimu', 'Michael Ngugi', 'Sarah Adhiambo', 'Timothy Kemboi', 'Rose Muthoni',
-            'Joseph Njoroge', 'Esther Chebet', 'Daniel Omondi', 'Phyllis Nyokabi', 'Kennedy Ochieng'
-        ];
-        
-        $patientEmails = [
-            'amina@demo.co.ke', 'john@demo.co.ke', 'mary@demo.co.ke', 'peter@demo.co.ke', 'faith@demo.co.ke',
-            'salim@demo.co.ke', 'grace@demo.co.ke', 'brian@demo.co.ke', 'lydia@demo.co.ke', 'james@demo.co.ke',
-            'christine@demo.co.ke', 'david@demo.co.ke', 'naomi@demo.co.ke', 'kevin@demo.co.ke', 'esther@demo.co.ke',
-            'samuel@demo.co.ke', 'ruth@demo.co.ke', 'george@demo.co.ke', 'agnes@demo.co.ke', 'moses@demo.co.ke',
-            'beatrice@demo.co.ke', 'francis@demo.co.ke', 'mercy@demo.co.ke', 'patrick@demo.co.ke', 'josephine@demo.co.ke',
-            'charles@demo.co.ke', 'alice@demo.co.ke', 'henry@demo.co.ke', 'winnie@demo.co.ke', 'robert@demo.co.ke',
-            'caroline@demo.co.ke', 'victor@demo.co.ke', 'peninah@demo.co.ke', 'dennis@demo.co.ke', 'lucy@demo.co.ke',
-            'edwin@demo.co.ke', 'catherine@demo.co.ke', 'stephen@demo.co.ke', 'patricia@demo.co.ke', 'alex@demo.co.ke',
-            'jane@demo.co.ke', 'michael@demo.co.ke', 'sarah@demo.co.ke', 'timothy@demo.co.ke', 'rose@demo.co.ke',
-            'joseph@demo.co.ke', 'esther2@demo.co.ke', 'daniel@demo.co.ke', 'phyllis@demo.co.ke', 'kennedy@demo.co.ke'
+        // ── 30 Patients ───────────────────────────────────────────
+        $patientData = [
+            ['name' => 'Amina Hassan',      'email' => 'amina@demo.co.ke',      'phone' => '+254710000001', 'sha' => 'active'],
+            ['name' => 'John Kariuki',      'email' => 'john@demo.co.ke',       'phone' => '+254710000002', 'sha' => 'active'],
+            ['name' => 'Mary Wambui',       'email' => 'mary@demo.co.ke',       'phone' => '+254710000003', 'sha' => 'active'],
+            ['name' => 'Peter Ochieng',     'email' => 'peter@demo.co.ke',      'phone' => '+254710000004', 'sha' => null],
+            ['name' => 'Faith Njoki',       'email' => 'faith@demo.co.ke',      'phone' => '+254710000005', 'sha' => 'active'],
+            ['name' => 'Salim Hassan',      'email' => 'salim@demo.co.ke',      'phone' => '+254710000006', 'sha' => null],
+            ['name' => 'Grace Muthoni',     'email' => 'grace@demo.co.ke',      'phone' => '+254710000007', 'sha' => 'active'],
+            ['name' => 'Brian Otieno',      'email' => 'brian@demo.co.ke',      'phone' => '+254710000008', 'sha' => 'active'],
+            ['name' => 'Lydia Achieng',     'email' => 'lydia@demo.co.ke',      'phone' => '+254710000009', 'sha' => null],
+            ['name' => 'James Mwangi',      'email' => 'james@demo.co.ke',      'phone' => '+254710000010', 'sha' => 'active'],
+            ['name' => 'Christine Wanjiru', 'email' => 'christine@demo.co.ke',  'phone' => '+254710000011', 'sha' => 'active'],
+            ['name' => 'David Kamau',       'email' => 'david@demo.co.ke',      'phone' => '+254710000012', 'sha' => null],
+            ['name' => 'Naomi Chebet',      'email' => 'naomi@demo.co.ke',      'phone' => '+254710000013', 'sha' => 'active'],
+            ['name' => 'Kevin Mutua',       'email' => 'kevin@demo.co.ke',      'phone' => '+254710000014', 'sha' => 'active'],
+            ['name' => 'Esther Moraa',      'email' => 'esther@demo.co.ke',     'phone' => '+254710000015', 'sha' => null],
+            ['name' => 'Samuel Kipchoge',   'email' => 'samuel@demo.co.ke',     'phone' => '+254710000016', 'sha' => 'active'],
+            ['name' => 'Ruth Njambi',       'email' => 'ruth@demo.co.ke',       'phone' => '+254710000017', 'sha' => 'active'],
+            ['name' => 'George Ouma',       'email' => 'george@demo.co.ke',     'phone' => '+254710000018', 'sha' => null],
+            ['name' => 'Agnes Wanjiku',     'email' => 'agnes@demo.co.ke',      'phone' => '+254710000019', 'sha' => 'active'],
+            ['name' => 'Moses Kiprotich',   'email' => 'moses@demo.co.ke',      'phone' => '+254710000020', 'sha' => 'active'],
+            ['name' => 'Beatrice Adhiambo', 'email' => 'beatrice@demo.co.ke',   'phone' => '+254710000021', 'sha' => null],
+            ['name' => 'Francis Njoroge',   'email' => 'francis@demo.co.ke',    'phone' => '+254710000022', 'sha' => 'active'],
+            ['name' => 'Mercy Akinyi',      'email' => 'mercy@demo.co.ke',      'phone' => '+254710000023', 'sha' => 'active'],
+            ['name' => 'Patrick Kimani',    'email' => 'patrick@demo.co.ke',    'phone' => '+254710000024', 'sha' => null],
+            ['name' => 'Josephine Wafula',  'email' => 'josephine@demo.co.ke',  'phone' => '+254710000025', 'sha' => 'active'],
+            ['name' => 'Charles Abuor',     'email' => 'charles@demo.co.ke',    'phone' => '+254710000026', 'sha' => 'active'],
+            ['name' => 'Alice Munyua',      'email' => 'alice@demo.co.ke',      'phone' => '+254710000027', 'sha' => null],
+            ['name' => 'Henry Mwenda',      'email' => 'henry@demo.co.ke',      'phone' => '+254710000028', 'sha' => 'active'],
+            ['name' => 'Winnie Atieno',     'email' => 'winnie@demo.co.ke',     'phone' => '+254710000029', 'sha' => 'active'],
+            ['name' => 'Robert Kamotho',    'email' => 'robert@demo.co.ke',     'phone' => '+254710000030', 'sha' => null],
         ];
 
-        // Demo patient (easy login)
         User::firstOrCreate(
             ['email' => 'patient@daktariconnect.co.ke'],
             [
-                'name'       => 'Demo Patient',
+                'name'       => 'Amina Hassan',
                 'password'   => Hash::make('Patient@1234'),
                 'role'       => 'patient',
                 'status'     => 'active',
@@ -128,92 +102,111 @@ class DatabaseSeeder extends Seeder
         );
 
         $patients = [];
-        for ($i = 0; $i < 50; $i++) {
-            $name = $patientNames[$i];
-            $email = $patientEmails[$i];
-            $phone = '+25471' . str_pad($i, 7, '0', STR_PAD_LEFT);
-            $shaStatus = ($i % 3 === 0) ? 'active' : null;
-            
-            $patient = User::firstOrCreate(
-                ['email' => $email],
+        foreach ($patientData as $p) {
+            $patients[] = User::firstOrCreate(
+                ['email' => $p['email']],
                 [
-                    'name'       => $name,
+                    'name'       => $p['name'],
                     'password'   => Hash::make('password'),
                     'role'       => 'patient',
                     'status'     => 'active',
-                    'phone'      => $phone,
-                    'sha_status' => $shaStatus,
+                    'phone'      => $p['phone'],
+                    'sha_status' => $p['sha'],
                 ]
             );
-            $patients[] = $patient;
         }
 
-        // ── 50 Hospitals ───────────────────────────────────────────
-        $hospitalData = [];
-        for ($i = 0; $i < 50; $i++) {
-            $counties = [
-                'Nairobi', 'Kiambu', 'Kisumu', 'Mombasa', 'Nakuru', 'Uasin Gishu', 'Kakamega', 
-                'Machakos', 'Meru', 'Nyeri', 'Kitui', 'Embu', 'Tharaka Nithi', 'Kirinyaga', 
-                'Muranga', 'Nyandarua', 'Laikipia', 'Samburu', 'Isiolo', 'Marsabit'
-            ];
-            $hospitalTypes = ['public', 'private', 'mission', 'faith-based'];
-            $levels = ['3', '4', '5', '6'];
-            $specialties = [
-                'General Medicine', 'Cardiology', 'Pediatrics', 'Obstetrics & Gynae', 
-                'Orthopedics', 'Neurology', 'Oncology', 'Psychiatry'
-            ];
-            
-            $hospitalData[] = [
-                'admin_index' => $i % 50,
-                'name'        => $hospitalNames[$i] ?? 'Hospital ' . ($i + 1),
-                'address'     => $addresses[$i] ?? "Medical District, {$counties[$i % count($counties)]}",
-                'county'      => $counties[$i % count($counties)],
-                'sub_county'  => 'Sub-County ' . ($i + 1),
-                'sha_status'  => ($i % 5 === 0) ? 'suspended' : 'active',
-                'sha_code'    => 'SHA-' . strtoupper(Str::random(4)) . '-' . str_pad($i, 3, '0', STR_PAD_LEFT),
-                'level'       => $levels[$i % count($levels)],
-                'type'        => $hospitalTypes[$i % count($hospitalTypes)],
-                'specialty'   => $specialties[$i % count($specialties)],
-                'email'       => "hospital{$i}@daktariconnect.co.ke",
-                'phone'       => '+2547' . rand(10000000, 99999999),
-                'description' => "This is a {$hospitalTypes[$i % count($hospitalTypes)]} hospital in {$counties[$i % count($counties)]} offering {$specialties[$i % count($specialties)]} services.",
-                'rating'      => rand(30, 50) / 10,
-            ];
-        }
-
-        $hospitalNames = [
-            'Kenyatta National Hospital', 'Nairobi West Hospital', 'Aga Khan University Hospital', 
-            'Moi Teaching & Referral Hospital', 'Coast General Teaching Hospital', 'Kisumu County Hospital',
-            'Kenyatta University Hospital', 'Nakuru Level 5 Hospital', 'Machakos Level 5 Hospital', 
-            'Embu Level 5 Hospital', 'Meru Level 5 Hospital', 'Nyeri Level 5 Hospital', 'Thika Level 5 Hospital',
-            'Eldoret Hospital', 'Kitale Hospital', 'Kakamega General Hospital', 'Bungoma County Hospital',
-            'Busia County Hospital', 'Kisii Teaching Hospital', 'Migori County Hospital', 'Homa Bay Hospital',
-            'Siaya County Hospital', 'Vihiga Hospital', 'Trans Nzoia Hospital', 'Uasin Gishu Hospital',
-            'Elgeyo Marakwet Hospital', 'Baringo County Hospital', 'Laikipia Hospital', 'Samburu Hospital',
-            'Isiolo Hospital', 'Marsabit Hospital', 'Garissa Hospital', 'Wajir Hospital', 'Mandera Hospital',
-            'Tana River Hospital', 'Lamu Hospital', 'Kilifi Hospital', 'Kwale Hospital', 'Mombasa Hospital',
-            'Taita Taveta Hospital', 'Makueni Hospital', 'Kitui Hospital', 'Kajiado Hospital', 'Narok Hospital',
-            'Kericho Hospital', 'Bomet Hospital', 'Nyamira Hospital', 'Muranga Hospital', 'Kiambu Hospital',
-            'Kirinyaga Hospital'
-        ];
-        
-        $addresses = [
-            'Hospital Road, Upper Hill, Nairobi', 'Nairobi West Estate, Nairobi', '3rd Parklands Avenue, Nairobi',
-            'Nandi Road, Eldoret', 'Msanifu Kombo Street, Mombasa', 'Oginga Odinga Road, Kisumu',
-            'Thika Road, Nairobi', 'P.O. Box 123, Nakuru', 'Kitui Road, Machakos', 'Embu Town, Embu',
-            'Meru Town, Meru', 'Nyeri Town, Nyeri', 'Thika Town, Kiambu', 'Eldoret Town, Uasin Gishu',
-            'Kitale Town, Trans Nzoia', 'Kakamega Town, Kakamega', 'Bungoma Town, Bungoma',
-            'Busia Town, Busia', 'Kisii Town, Kisii', 'Migori Town, Migori', 'Homa Bay Town, Homa Bay',
-            'Siaya Town, Siaya', 'Vihiga Town, Vihiga', 'Kitale Town, Trans Nzoia', 'Eldoret Town, Uasin Gishu'
+        // ── 5 Hospitals ───────────────────────────────────────────
+        // FIX: specialty values now match what the frontend dropdown sends
+        // e.g. "Cardiology" not "Cardiology & Cardiac Surgery"
+        $hospitalData = [
+            [
+                'admin_index' => 0,
+                'name'        => 'Kenyatta National Hospital',
+                'address'     => 'Hospital Road, Upper Hill, Nairobi',
+                'county'      => 'Nairobi',
+                'sub_county'  => 'Starehe',
+                'sha_status'  => 'active',
+                'sha_code'    => 'SHA-KNH-001',
+                'level'       => '6',
+                'type'        => 'public',
+                // FIX: use same specialty names as the dropdown
+                'specialty'   => 'General',
+                'email'       => 'info@knh.or.ke',
+                'phone'       => '+254202726300',
+                'description' => "Kenya's largest national referral and teaching hospital.",
+                'rating'      => 4.5,
+            ],
+            [
+                'admin_index' => 1,
+                'name'        => 'Nairobi West Hospital',
+                'address'     => 'Nairobi West Estate, Nairobi',
+                'county'      => 'Nairobi',
+                'sub_county'  => 'Langata',
+                'sha_status'  => 'active',
+                'sha_code'    => 'SHA-NWH-002',
+                'level'       => '5',
+                'type'        => 'public',
+                'specialty'   => 'General',
+                'email'       => 'info@nairobiwesthospital.co.ke',
+                'phone'       => '+254202606000',
+                'description' => 'Level 5 referral hospital serving Nairobi West.',
+                'rating'      => 4.2,
+            ],
+            [
+                'admin_index' => 2,
+                'name'        => 'Aga Khan University Hospital',
+                'address'     => '3rd Parklands Avenue, Nairobi',
+                'county'      => 'Nairobi',
+                'sub_county'  => 'Westlands',
+                'sha_status'  => 'active',
+                'sha_code'    => 'SHA-AKH-003',
+                'level'       => '5',
+                'type'        => 'private',
+                'specialty'   => 'Cardiology',
+                'email'       => 'info@aku.edu',
+                'phone'       => '+254203662000',
+                'description' => 'Premier private teaching hospital with world-class care.',
+                'rating'      => 4.8,
+            ],
+            [
+                'admin_index' => 3,
+                'name'        => 'Moi Teaching & Referral Hospital',
+                'address'     => 'Nandi Road, Eldoret',
+                'county'      => 'Uasin Gishu',
+                'sub_county'  => 'Eldoret',
+                'sha_status'  => 'active',
+                'sha_code'    => 'SHA-MTRH-004',
+                'level'       => '5',
+                'type'        => 'public',
+                'specialty'   => 'Teaching',
+                'email'       => 'info@mtrh.go.ke',
+                'phone'       => '+254532033471',
+                'description' => 'Western Kenya largest referral and teaching hospital.',
+                'rating'      => 4.3,
+            ],
+            [
+                'admin_index' => 4,
+                'name'        => 'Coast General Teaching Hospital',
+                'address'     => 'Msanifu Kombo Street, Mombasa',
+                'county'      => 'Mombasa',
+                'sub_county'  => 'Mombasa CBD',
+                'sha_status'  => 'suspended',
+                'sha_code'    => 'SHA-CGH-005',
+                'level'       => '5',
+                'type'        => 'public',
+                'specialty'   => 'General',
+                'email'       => 'info@coastgeneral.go.ke',
+                'phone'       => '+254412222000',
+                'description' => 'Mombasa County main referral hospital. SHA status suspended.',
+                'rating'      => 3.9,
+            ],
         ];
 
         $hospitals = [];
-        foreach ($hospitalData as $idx => $hd) {
-            // Use index modulo 50 to get admin, but ensure we have enough admins
-            $adminIndex = $idx % count($createdAdmins);
-            $adminUser = $createdAdmins[$adminIndex];
-            
-            $hospital = Hospital::firstOrCreate(
+        foreach ($hospitalData as $hd) {
+            $adminUser = $createdAdmins[$hd['admin_index']];
+            $hospital  = Hospital::firstOrCreate(
                 ['user_id' => $adminUser->id],
                 [
                     'name'        => $hd['name'],
@@ -236,123 +229,105 @@ class DatabaseSeeder extends Seeder
             $hospitals[] = $hospital;
         }
 
-        // ── 150 Doctors (3 per hospital for 50 hospitals = 150) ───────
+        // ── 30 Doctors (6 per hospital) ───────────────────────────
+        // FIX: specialty values match the frontend dropdown options
         $doctorTemplates = [
-            ['specialty' => 'Cardiology',           'fee' => 2500, 'qual' => 'MBChB, MMed (Cardiology)',      'start' => '08:00', 'end' => '16:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Obstetrics & Gynae',   'fee' => 2000, 'qual' => 'MBChB, MMed (O&G)',             'start' => '08:00', 'end' => '16:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
-            ['specialty' => 'Paediatrics',          'fee' => 1500, 'qual' => 'MBChB, MMed (Paediatrics)',     'start' => '09:00', 'end' => '17:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'General Surgery',      'fee' => 3500, 'qual' => 'MBChB, MMed (Surgery)',         'start' => '07:00', 'end' => '15:00', 'days' => ['Tuesday','Thursday','Friday']],
-            ['specialty' => 'General Practice',     'fee' => 1000, 'qual' => 'MBChB',                         'start' => '08:00', 'end' => '18:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
-            ['specialty' => 'Dermatology',          'fee' => 2200, 'qual' => 'MBChB, MMed (Dermatology)',     'start' => '10:00', 'end' => '18:00', 'days' => ['Wednesday','Thursday','Friday']],
-            ['specialty' => 'Neurology',            'fee' => 3500, 'qual' => 'MBChB, MMed (Neurology)',       'start' => '08:00', 'end' => '16:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Oncology',             'fee' => 4000, 'qual' => 'MBChB, MMed (Oncology)',        'start' => '09:00', 'end' => '15:00', 'days' => ['Monday','Wednesday','Friday']],
-            ['specialty' => 'Orthopaedics',         'fee' => 3000, 'qual' => 'MBChB, MMed (Ortho)',           'start' => '07:00', 'end' => '15:00', 'days' => ['Monday','Tuesday','Thursday','Friday']],
-            ['specialty' => 'ENT',                  'fee' => 1800, 'qual' => 'MBChB, MMed (ENT)',             'start' => '08:00', 'end' => '17:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Ophthalmology',        'fee' => 2000, 'qual' => 'MBChB, MMed (Ophthalmology)',   'start' => '09:00', 'end' => '17:00', 'days' => ['Monday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Psychiatry',           'fee' => 2500, 'qual' => 'MBChB, MMed (Psychiatry)',      'start' => '09:00', 'end' => '16:00', 'days' => ['Tuesday','Thursday','Friday']],
-            ['specialty' => 'Urology',              'fee' => 3200, 'qual' => 'MBChB, MMed (Urology)',         'start' => '07:00', 'end' => '15:00', 'days' => ['Monday','Wednesday','Friday']],
-            ['specialty' => 'Endocrinology',        'fee' => 2800, 'qual' => 'MBChB, MMed (Endocrinology)',   'start' => '09:00', 'end' => '17:00', 'days' => ['Monday','Tuesday','Thursday','Friday']],
-            ['specialty' => 'Gastroenterology',     'fee' => 3000, 'qual' => 'MBChB, MMed (Gastro)',          'start' => '08:00', 'end' => '16:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Rheumatology',         'fee' => 2800, 'qual' => 'MBChB, MMed (Rheumatology)',    'start' => '08:00', 'end' => '16:00', 'days' => ['Tuesday','Wednesday','Thursday']],
-            ['specialty' => 'Nephrology',           'fee' => 3000, 'qual' => 'MBChB, MMed (Nephrology)',      'start' => '08:00', 'end' => '17:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Maternity',            'fee' => 1800, 'qual' => 'MBChB, MMed (O&G)',             'start' => '08:00', 'end' => '14:00', 'days' => ['Monday','Tuesday','Thursday','Saturday']],
-            ['specialty' => 'Emergency Medicine',   'fee' => 1500, 'qual' => 'MBChB, MMed (Emergency)',       'start' => '07:00', 'end' => '19:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']],
-            ['specialty' => 'Pulmonology',          'fee' => 2600, 'qual' => 'MBChB, MMed (Pulmonology)',     'start' => '08:00', 'end' => '16:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Haematology',          'fee' => 2800, 'qual' => 'MBChB, MMed (Haematology)',     'start' => '09:00', 'end' => '17:00', 'days' => ['Tuesday','Thursday','Friday']],
-            ['specialty' => 'Neonatology',          'fee' => 2200, 'qual' => 'MBChB, MMed (Paediatrics)',     'start' => '08:00', 'end' => '16:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Plastic Surgery',      'fee' => 4500, 'qual' => 'MBChB, MMed (Surgery)',         'start' => '09:00', 'end' => '15:00', 'days' => ['Monday','Wednesday','Friday']],
-            ['specialty' => 'Infectious Disease',   'fee' => 2000, 'qual' => 'MBChB, MMed (ID)',              'start' => '08:00', 'end' => '16:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Sports Medicine',      'fee' => 2500, 'qual' => 'MBChB, MSc (Sports Med)',       'start' => '10:00', 'end' => '18:00', 'days' => ['Tuesday','Thursday','Saturday']],
-            ['specialty' => 'Radiology',            'fee' => 3000, 'qual' => 'MBChB, MMed (Radiology)',       'start' => '08:00', 'end' => '16:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Anaesthesiology',      'fee' => 3500, 'qual' => 'MBChB, MMed (Anaesth)',         'start' => '07:00', 'end' => '15:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-            ['specialty' => 'Pathology',            'fee' => 2000, 'qual' => 'MBChB, MMed (Pathology)',       'start' => '09:00', 'end' => '17:00', 'days' => ['Monday','Wednesday','Friday']],
-            ['specialty' => 'Geriatrics',           'fee' => 2200, 'qual' => 'MBChB, MMed (Geriatrics)',      'start' => '09:00', 'end' => '17:00', 'days' => ['Tuesday','Thursday','Friday']],
-            ['specialty' => 'Dentistry',            'fee' => 1200, 'qual' => 'BDS, MDS',                      'start' => '08:00', 'end' => '17:00', 'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
-        ];
-
-        $doctorNames = [
-            'Dr. James Odhiambo', 'Dr. Grace Wanjiru', 'Dr. David Kamau', 'Dr. Amina Hassan', 'Dr. Peter Mwangi',
-            'Dr. Lucy Njeri', 'Dr. Waweru Maina', 'Dr. Beatrice Otieno', 'Dr. Hassan Abdi', 'Dr. Rose Muthee',
-            'Dr. Alex Omondi', 'Dr. Cynthia Aoko', 'Dr. Ibrahim Mwenda', 'Dr. Agnes Chebet', 'Dr. Vincent Oduor',
-            'Dr. Tabitha Wangari', 'Dr. Philip Simiyu', 'Dr. Fatuma Ali', 'Dr. Kelvin Mutai', 'Dr. Stella Oduya',
-            'Dr. Emmanuel Koech', 'Dr. Winifred Mugo', 'Dr. Joseph Langat', 'Dr. Irene Mulwa', 'Dr. Thomas Kimani'
+            ['name' => 'Dr. James Odhiambo',  'specialty' => 'Cardiology',     'fee' => 2500, 'qual' => 'MBChB, MMed (Cardiology)',    'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Grace Wanjiru',    'specialty' => 'Gynaecology',    'fee' => 2000, 'qual' => 'MBChB, MMed (O&G)',           'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
+            ['name' => 'Dr. David Kamau',      'specialty' => 'Paediatrics',    'fee' => 1500, 'qual' => 'MBChB, MMed (Paediatrics)',   'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Amina Hassan',     'specialty' => 'General',        'fee' => 3500, 'qual' => 'MBChB, MMed (Surgery)',       'days' => ['Tuesday','Thursday','Friday']],
+            ['name' => 'Dr. Peter Mwangi',     'specialty' => 'General',        'fee' => 1000, 'qual' => 'MBChB',                       'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
+            ['name' => 'Dr. Lucy Njeri',       'specialty' => 'Eye',            'fee' => 2200, 'qual' => 'MBChB, MMed (Ophthalmology)', 'days' => ['Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Waweru Maina',     'specialty' => 'Oncology',       'fee' => 3500, 'qual' => 'MBChB, MMed (Oncology)',      'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Beatrice Otieno',  'specialty' => 'Maternity',      'fee' => 2000, 'qual' => 'MBChB, MMed (O&G)',           'days' => ['Monday','Wednesday','Friday']],
+            ['name' => 'Dr. Hassan Abdi',      'specialty' => 'Orthopaedics',   'fee' => 3000, 'qual' => 'MBChB, MMed (Ortho)',         'days' => ['Monday','Tuesday','Thursday','Friday']],
+            ['name' => 'Dr. Rose Muthee',      'specialty' => 'Dental',         'fee' => 1200, 'qual' => 'BDS, MDS',                    'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Alex Omondi',      'specialty' => 'Eye',            'fee' => 2000, 'qual' => 'MBChB, MMed (Ophthalmology)', 'days' => ['Monday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Cynthia Aoko',     'specialty' => 'General',        'fee' => 1500, 'qual' => 'MBChB',                       'days' => ['Tuesday','Thursday','Friday']],
+            ['name' => 'Dr. Ibrahim Mwenda',   'specialty' => 'Oncology',       'fee' => 4000, 'qual' => 'MBChB, MMed (Oncology)',      'days' => ['Monday','Wednesday','Friday']],
+            ['name' => 'Dr. Agnes Chebet',     'specialty' => 'Paediatrics',    'fee' => 1800, 'qual' => 'MBChB, MMed (Paediatrics)',   'days' => ['Monday','Tuesday','Thursday','Friday']],
+            ['name' => 'Dr. Vincent Oduor',    'specialty' => 'Cardiology',     'fee' => 3200, 'qual' => 'MBChB, MMed (Cardiology)',    'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Tabitha Wangari',  'specialty' => 'Gynaecology',    'fee' => 2800, 'qual' => 'MBChB, MMed (O&G)',           'days' => ['Tuesday','Wednesday','Thursday']],
+            ['name' => 'Dr. Philip Simiyu',    'specialty' => 'General',        'fee' => 1200, 'qual' => 'MBChB',                       'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Fatuma Ali',       'specialty' => 'Maternity',      'fee' => 1800, 'qual' => 'MBChB, MMed (O&G)',           'days' => ['Monday','Tuesday','Thursday','Saturday']],
+            ['name' => 'Dr. Kelvin Mutai',     'specialty' => 'General',        'fee' => 1500, 'qual' => 'MBChB',                       'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
+            ['name' => 'Dr. Stella Oduya',     'specialty' => 'Orthopaedics',   'fee' => 2600, 'qual' => 'MBChB, MMed (Ortho)',         'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Emmanuel Koech',   'specialty' => 'Cardiology',     'fee' => 3000, 'qual' => 'MBChB, MMed (Cardiology)',    'days' => ['Tuesday','Thursday','Friday']],
+            ['name' => 'Dr. Winifred Mugo',    'specialty' => 'Paediatrics',    'fee' => 2200, 'qual' => 'MBChB, MMed (Paediatrics)',   'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Joseph Langat',    'specialty' => 'Orthopaedics',   'fee' => 4500, 'qual' => 'MBChB, MMed (Ortho)',         'days' => ['Monday','Wednesday','Friday']],
+            ['name' => 'Dr. Irene Mulwa',      'specialty' => 'General',        'fee' => 2000, 'qual' => 'MBChB',                       'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Thomas Kimani',    'specialty' => 'Dental',         'fee' => 1200, 'qual' => 'BDS',                         'days' => ['Tuesday','Thursday','Saturday']],
+            ['name' => 'Dr. Rebecca Nyoike',   'specialty' => 'Oncology',       'fee' => 3000, 'qual' => 'MBChB, MMed (Oncology)',      'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Stephen Arogo',    'specialty' => 'Gynaecology',    'fee' => 2500, 'qual' => 'MBChB, MMed (O&G)',           'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
+            ['name' => 'Dr. Caroline Kihara',  'specialty' => 'Maternity',      'fee' => 2000, 'qual' => 'MBChB, MMed (O&G)',           'days' => ['Monday','Wednesday','Friday']],
+            ['name' => 'Dr. Martin Onyango',   'specialty' => 'General',        'fee' => 1200, 'qual' => 'MBChB',                       'days' => ['Tuesday','Thursday','Friday']],
+            ['name' => 'Dr. Diana Cheruiyot',  'specialty' => 'Dental',         'fee' => 1200, 'qual' => 'BDS, MDS',                    'days' => ['Monday','Tuesday','Wednesday','Thursday','Friday']],
         ];
 
         $allDoctors = [];
-        // 3 doctors per hospital = 150 total
         foreach ($hospitals as $hIdx => $hospital) {
-            for ($j = 0; $j < 3; $j++) {
-                $templateIdx = ($hIdx * 3 + $j) % count($doctorTemplates);
-                $nameIdx = ($hIdx * 3 + $j) % count($doctorNames);
-                $dt = $doctorTemplates[$templateIdx];
-                $name = $doctorNames[$nameIdx] ?? "Dr. Specialist " . ($hIdx * 3 + $j + 1);
-                
-                $email = strtolower(str_replace(['Dr. ', ' '], ['', '.'], $name))
-                       . '@' . Str::slug($hospital->name) . '.ke';
-                $email = substr($email, 0, 80); // Ensure email length is valid
-                
+            $slice = array_slice($doctorTemplates, $hIdx * 6, 6);
+            foreach ($slice as $i => $dt) {
+                $email  = strtolower(str_replace(['Dr. ', ' '], ['', '.'], $dt['name']))
+                        . '@' . Str::slug($hospital->name) . '.ke';
                 $doctor = Doctor::firstOrCreate(
-                    ['hospital_id' => $hospital->id, 'name' => $name],
+                    ['hospital_id' => $hospital->id, 'name' => $dt['name']],
                     [
-                        'email'                 => $email,
-                        'phone'                 => '07' . str_pad($hIdx * 3 + $j + 10000000, 8, '0', STR_PAD_LEFT),
+                        'email'                 => substr($email, 0, 80),
+                        'phone'                 => '07' . str_pad(($hIdx * 6 + $i + 10000000), 8, '0', STR_PAD_LEFT),
                         'specialty'             => $dt['specialty'],
                         'qualification'         => $dt['qual'],
                         'bio'                   => $dt['specialty'] . ' specialist with extensive clinical experience.',
                         'consultation_fee'      => $dt['fee'],
                         'schedule_days'         => $dt['days'],
-                        'schedule_start'        => $dt['start'],
-                        'schedule_end'          => $dt['end'],
+                        'schedule_start'        => '08:00',
+                        'schedule_end'          => '17:00',
                         'slot_duration_minutes' => 30,
                         'status'                => 'active',
-                        'added_by'              => $createdAdmins[$hIdx % count($createdAdmins)]->id,
+                        'added_by'              => $createdAdmins[$hIdx]->id,
                     ]
                 );
                 $allDoctors[] = $doctor;
             }
         }
 
-        // ── 200 Appointments (spread across 50 patients and 150 doctors) ──
-        $statuses     = ['pending','confirmed','checked_in','completed','completed','completed','cancelled'];
-        $payStatuses  = ['unpaid','unpaid','paid','paid'];
-        $reasons      = [
-            'Routine checkup', 'Fever and cough', 'Follow-up visit', 'Headache and dizziness',
-            'Back pain', 'Skin rash', 'General consultation', 'Child vaccination',
-            'Antenatal care', 'Dental pain', 'Eye checkup', 'Chest pain',
-            'Diabetes management', 'Hypertension follow-up', 'Knee pain', 'Annual physical',
-            'COVID-19 test', 'Blood pressure check', 'Vaccination', 'Wound dressing'
+        // ── 30 Appointments ───────────────────────────────────────
+        $statuses    = ['pending','confirmed','checked_in','completed','completed','completed','cancelled'];
+        $payStatuses = ['unpaid','unpaid','paid','paid'];
+        $reasons     = [
+            'Routine checkup','Fever and cough','Follow-up visit','Headache and dizziness',
+            'Back pain','Skin rash','General consultation','Child vaccination',
+            'Antenatal care','Dental pain','Eye checkup','Chest pain',
+            'Diabetes management','Hypertension follow-up','Knee pain',
         ];
         $times = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30'];
 
         $createdAppointments = [];
-        $usedSlots = [];
+        $usedSlots           = [];
 
-        for ($i = 0; $i < 200; $i++) {
+        for ($i = 0; $i < 30; $i++) {
             $patient  = $patients[$i % count($patients)];
             $doctor   = $allDoctors[$i % count($allDoctors)];
-            $daysOff  = rand(-30, 30);
+            $daysOff  = rand(-15, 14);
             $date     = now()->addDays($daysOff)->toDateString();
             $time     = $times[$i % count($times)];
             $slotKey  = "{$doctor->id}-{$date}-{$time}";
 
-            // avoid duplicate slot
             if (isset($usedSlots[$slotKey])) {
                 $time    = $times[($i + 3) % count($times)];
                 $slotKey = "{$doctor->id}-{$date}-{$time}";
             }
             $usedSlots[$slotKey] = true;
 
-            $status     = $statuses[$i % count($statuses)];
-            $payStatus  = ($status === 'completed') ? 'paid' : ($status === 'cancelled' ? 'unpaid' : $payStatuses[$i % count($payStatuses)]);
-            $shaCovered = $patient->sha_status === 'active' ? 'yes' : 'no';
+            $status    = $statuses[$i % count($statuses)];
+            $payStatus = ($status === 'completed') ? 'paid' : ($status === 'cancelled' ? 'unpaid' : $payStatuses[$i % count($payStatuses)]);
+            $sha       = $patient->sha_status === 'active' ? 'yes' : 'no';
 
             if (Appointment::where('user_id', $patient->id)
                 ->where('doctor_id', $doctor->id)
                 ->where('appointment_date', $date)
                 ->where('appointment_time', $time)
-                ->exists()) {
-                continue;
-            }
+                ->exists()) continue;
 
             $appt = Appointment::create([
                 'user_id'          => $patient->id,
@@ -364,17 +339,16 @@ class DatabaseSeeder extends Seeder
                 'status'           => $status,
                 'payment_status'   => $payStatus,
                 'amount_due'       => $doctor->consultation_fee,
-                'queue_position'   => ($i % 20) + 1,
-                'sha_covered'      => $shaCovered,
+                'queue_position'   => ($i % 10) + 1,
+                'sha_covered'      => $sha,
                 'appointment_ref'  => 'DC-' . strtoupper(Str::random(8)),
-                'confirmed_at'     => in_array($status, ['confirmed','checked_in','completed']) ? now()->subDays(rand(1, 10)) : null,
-                'completed_at'     => $status === 'completed' ? now()->subDays(rand(1, 15)) : null,
-                'cancelled_at'     => $status === 'cancelled' ? now()->subDays(rand(1, 5)) : null,
+                'confirmed_at'     => in_array($status, ['confirmed','checked_in','completed']) ? now()->subDays(rand(1,5)) : null,
+                'completed_at'     => $status === 'completed' ? now()->subDays(rand(1,10)) : null,
+                'cancelled_at'     => $status === 'cancelled'  ? now()->subDays(rand(1,3)) : null,
             ]);
 
             $createdAppointments[] = $appt;
 
-            // Auto-create payment for paid appointments
             if ($payStatus === 'paid') {
                 Payment::create([
                     'appointment_id'            => $appt->id,
@@ -387,96 +361,91 @@ class DatabaseSeeder extends Seeder
                     'status'                    => 'completed',
                     'result_code'               => 0,
                     'result_description'        => 'The service request is processed successfully.',
-                    'paid_at'                   => now()->subDays(rand(1, 15)),
+                    'paid_at'                   => now()->subDays(rand(1,10)),
                 ]);
-
                 $appt->update(['payment_status' => 'paid']);
             }
 
-            // Auto-create SHA claim for SHA-covered completed appointments
-            if ($shaCovered === 'yes' && $status === 'completed') {
+            if ($sha === 'yes' && $status === 'completed') {
                 $claimStatuses = ['draft','submitted','under_review','approved','paid','rejected'];
-                $claimStatus   = $claimStatuses[$i % count($claimStatuses)];
+                $cs            = $claimStatuses[$i % count($claimStatuses)];
                 Claim::firstOrCreate(
                     ['appointment_id' => $appt->id],
                     [
                         'hospital_id'       => $doctor->hospital_id,
                         'claim_ref'         => 'CLM-' . strtoupper(Str::random(10)),
                         'icd10_code'        => ['J06.9','K29.7','M54.5','I10','E11.9','J18.1'][$i % 6],
-                        'icd10_description' => ['Acute URI','Gastritis','Back pain','Hypertension','Type 2 Diabetes','Pneumonia'][$i % 6],
+                        'icd10_description' => ['Acute URI','Gastritis','Back pain','Hypertension','Diabetes','Pneumonia'][$i % 6],
                         'treatment_notes'   => 'Patient treated and discharged in stable condition.',
                         'amount_claimed'    => $doctor->consultation_fee,
-                        'amount_approved'   => in_array($claimStatus, ['approved','paid']) ? $doctor->consultation_fee : null,
-                        'amount_paid'       => $claimStatus === 'paid' ? $doctor->consultation_fee : null,
-                        'status'            => $claimStatus,
+                        'amount_approved'   => in_array($cs, ['approved','paid']) ? $doctor->consultation_fee : null,
+                        'amount_paid'       => $cs === 'paid' ? $doctor->consultation_fee : null,
+                        'status'            => $cs,
                         'sha_reference'     => 'SHA-REF-' . strtoupper(Str::random(8)),
-                        'submitted_at'      => $claimStatus !== 'draft' ? now()->subDays(rand(1, 20)) : null,
-                        'approved_at'       => in_array($claimStatus, ['approved','paid']) ? now()->subDays(rand(1, 10)) : null,
-                        'paid_at'           => $claimStatus === 'paid' ? now()->subDays(rand(1, 5)) : null,
-                        'rejected_at'       => $claimStatus === 'rejected' ? now()->subDays(rand(1, 5)) : null,
-                        'rejection_reason'  => $claimStatus === 'rejected' ? 'Insufficient documentation provided.' : null,
+                        'submitted_at'      => $cs !== 'draft' ? now()->subDays(rand(1,20)) : null,
+                        'approved_at'       => in_array($cs, ['approved','paid']) ? now()->subDays(rand(1,10)) : null,
+                        'paid_at'           => $cs === 'paid' ? now()->subDays(rand(1,5)) : null,
+                        'rejected_at'       => $cs === 'rejected' ? now()->subDays(rand(1,5)) : null,
+                        'rejection_reason'  => $cs === 'rejected' ? 'Insufficient documentation.' : null,
                     ]
                 );
             }
         }
 
-        // ── 50 Notifications per user type (patients and admins) ──
+        // ── 30 Notifications ──────────────────────────────────────
         $notifTypes = [
-            ['title' => 'Appointment Booked',    'msg' => 'Your appointment has been booked successfully.',            'type' => 'success'],
-            ['title' => 'Appointment Confirmed', 'msg' => 'Your appointment has been confirmed by the hospital.',      'type' => 'success'],
-            ['title' => 'Payment Received',      'msg' => 'Payment of KES 1,500 received. Receipt: RCP1234567.',      'type' => 'success'],
-            ['title' => 'Appointment Reminder',  'msg' => 'You have an appointment tomorrow at 09:00 AM.',             'type' => 'info'],
-            ['title' => 'Visit Complete',        'msg' => 'Your visit has been marked complete. Please rate.',         'type' => 'info'],
-            ['title' => 'Payment Failed',        'msg' => 'Your M-Pesa payment failed. Please try again.',            'type' => 'error'],
-            ['title' => 'SHA Claim Submitted',   'msg' => 'Your SHA claim has been submitted for review.',             'type' => 'info'],
-            ['title' => 'Claim Approved',        'msg' => 'SHA claim CLM-XXXX has been approved.',                    'type' => 'success'],
-            ['title' => 'Appointment Cancelled', 'msg' => 'Your appointment has been cancelled.',                      'type' => 'warning'],
-            ['title' => 'SHA Status Update',     'msg' => 'Your SHA status has been updated to active.',               'type' => 'success'],
+            ['title' => 'Appointment Booked',    'msg' => 'Your appointment has been booked successfully.',         'type' => 'success'],
+            ['title' => 'Appointment Confirmed', 'msg' => 'Your appointment has been confirmed by the hospital.',   'type' => 'success'],
+            ['title' => 'Payment Received',      'msg' => 'Payment of KES 1,500 received. Receipt: RCP1234567.',   'type' => 'success'],
+            ['title' => 'Appointment Reminder',  'msg' => 'You have an appointment tomorrow at 09:00 AM.',          'type' => 'info'],
+            ['title' => 'Visit Complete',        'msg' => 'Your visit is complete. Please rate your experience.',   'type' => 'info'],
+            ['title' => 'Payment Failed',        'msg' => 'Your M-Pesa payment failed. Please try again.',         'type' => 'error'],
+            ['title' => 'SHA Claim Submitted',   'msg' => 'Your SHA claim has been submitted for review.',          'type' => 'info'],
+            ['title' => 'Claim Approved',        'msg' => 'Your SHA claim has been approved.',                      'type' => 'success'],
+            ['title' => 'Appointment Cancelled', 'msg' => 'Your appointment has been cancelled.',                   'type' => 'warning'],
+            ['title' => 'SHA Status Update',     'msg' => 'Your SHA status has been updated to active.',            'type' => 'success'],
         ];
 
-        // 50 notifications for patients
         foreach ($patients as $i => $patient) {
-            $notif = $notifTypes[$i % count($notifTypes)];
-            Notification::create([
-                'user_id'  => $patient->id,
-                'title'    => $notif['title'],
-                'message'  => $notif['msg'],
-                'type'     => $notif['type'],
-                'read_at'  => $i % 3 === 0 ? now()->subHours(rand(1, 48)) : null,
-            ]);
+            $n = $notifTypes[$i % count($notifTypes)];
+            Notification::firstOrCreate(
+                ['user_id' => $patient->id, 'title' => $n['title']],
+                [
+                    'message' => $n['msg'],
+                    'type'    => $n['type'],
+                    'read_at' => $i % 3 === 0 ? now()->subHours(rand(1, 48)) : null,
+                ]
+            );
         }
 
-        // 50 notifications for hospital admins
-        foreach ($createdAdmins as $i => $ha) {
-            $notif = $notifTypes[$i % count($notifTypes)];
-            Notification::create([
-                'user_id' => $ha->id,
-                'title'   => 'Hospital Alert: ' . $notif['title'],
-                'message' => $notif['msg'],
-                'type'    => $notif['type'],
-                'read_at' => null,
-            ]);
+        foreach ($createdAdmins as $ha) {
+            Notification::firstOrCreate(
+                ['user_id' => $ha->id, 'title' => 'New Appointment'],
+                [
+                    'message' => 'A new appointment has been booked at your facility.',
+                    'type'    => 'info',
+                    'read_at' => null,
+                ]
+            );
         }
 
-        // ── 50 Reviews ────────────────────────────────────────────
+        // ── Reviews ───────────────────────────────────────────────
         $comments = [
-            'Excellent service! The doctor was very attentive and professional.',
-            'Good experience overall. Waiting time was reasonable.',
-            'The facility is clean and staff are friendly.',
-            'Doctor explained everything clearly. Very satisfied.',
+            'Excellent service! Very professional.',
+            'Good experience overall. Reasonable waiting time.',
+            'Clean facility with helpful staff.',
+            'Doctor explained everything clearly.',
             'Average experience. Could improve on waiting times.',
-            'Very professional staff. Highly recommend this hospital.',
-            'Good service but parking was difficult to find.',
-            'Doctor was very thorough and took time to listen.',
+            'Very professional staff. Highly recommend.',
+            'Good service but parking was difficult.',
+            'Doctor was very thorough.',
             'Great hospital with modern equipment.',
-            'Staff were courteous and helpful throughout.',
-            'Fast and efficient service. Will definitely come back.',
-            'The doctor was very knowledgeable and patient.'
+            'Staff were courteous and helpful.',
         ];
 
         $reviewCount = 0;
         foreach ($createdAppointments as $i => $appt) {
-            if ($appt->status === 'completed' && $reviewCount < 50) {
+            if ($appt->status === 'completed' && $reviewCount < 30) {
                 Review::firstOrCreate(
                     ['user_id' => $appt->user_id, 'appointment_id' => $appt->id],
                     [
@@ -494,38 +463,35 @@ class DatabaseSeeder extends Seeder
         foreach ($hospitals as $hospital) {
             $avg = Review::where('hospital_id', $hospital->id)->avg('rating');
             $cnt = Review::where('hospital_id', $hospital->id)->count();
-            $hospital->update(['rating' => round($avg ?? 0, 2), 'total_ratings' => $cnt]);
+            $hospital->update(['rating' => round($avg ?? $hospital->rating, 2), 'total_ratings' => $cnt]);
         }
 
-        // ── 50 Disputes ───────────────────────────────────────────
+        // ── Disputes ──────────────────────────────────────────────
         $allClaims    = Claim::whereIn('status', ['submitted','under_review','rejected'])->get();
-        $disputeCount = 0;
         $disputeTexts = [
-            'The amount claimed was not fully reimbursed despite full SHA coverage.',
-            'Claim was rejected without valid reason. Requesting review.',
-            'Service was fully SHA-covered but claim was partially approved.',
-            'Documentation was complete. Rejection reason is not valid.',
+            'Amount claimed not fully reimbursed despite full SHA coverage.',
+            'Claim rejected without valid reason. Requesting review.',
+            'Service fully SHA-covered but claim only partially approved.',
+            'Documentation was complete. Rejection reason is invalid.',
             'ICD-10 code was correct. Requesting reconsideration.',
-            'Treatment was provided but payment delayed for over 30 days.',
-            'Claim amount reduced without explanation.',
-            'Patient confirmed SHA coverage but claim was rejected.',
         ];
 
+        $disputeCount = 0;
         foreach ($allClaims as $i => $claim) {
-            if ($disputeCount >= 50) break;
-            $hospitalAdminUser = Hospital::find($claim->hospital_id)?->user;
-            if (!$hospitalAdminUser) continue;
+            if ($disputeCount >= 15) break;
+            $adminUser = Hospital::find($claim->hospital_id)?->user;
+            if (!$adminUser) continue;
 
             Dispute::firstOrCreate(
                 ['claim_id' => $claim->id],
                 [
-                    'raised_by'         => $hospitalAdminUser->id,
+                    'raised_by'         => $adminUser->id,
                     'dispute_ref'       => 'DSP-' . strtoupper(Str::random(8)),
                     'issue_description' => $disputeTexts[$i % count($disputeTexts)],
                     'status'            => ['open','under_review','resolved'][$i % 3],
                     'resolution_notes'  => ($i % 3 === 2) ? 'Reviewed and resolved. Partial payment approved.' : null,
                     'resolved_by'       => ($i % 3 === 2) ? $admin->id : null,
-                    'resolved_at'       => ($i % 3 === 2) ? now()->subDays(rand(1, 5)) : null,
+                    'resolved_at'       => ($i % 3 === 2) ? now()->subDays(rand(1,5)) : null,
                 ]
             );
             $disputeCount++;
@@ -535,20 +501,20 @@ class DatabaseSeeder extends Seeder
         $this->command->info('✅ Seeding complete!');
         $this->command->info('');
         $this->command->info('📊 Summary:');
-        $this->command->info('   👥 Users:        ' . User::count() . ' (1 system admin, 50 hospital admins, ' . (count($patients) + 1) . ' patients)');
-        $this->command->info('   🏥 Hospitals:    ' . Hospital::count());
-        $this->command->info('   👨‍⚕️ Doctors:      ' . Doctor::count());
-        $this->command->info('   📅 Appointments: ' . Appointment::count());
-        $this->command->info('   💳 Payments:     ' . Payment::count());
-        $this->command->info('   📋 Claims:       ' . Claim::count());
-        $this->command->info('   ⚖️  Disputes:     ' . Dispute::count());
-        $this->command->info('   ⭐ Reviews:      ' . Review::count());
-        $this->command->info('   🔔 Notifications:' . Notification::count());
+        $this->command->info('   Users:        ' . User::count());
+        $this->command->info('   Hospitals:    ' . Hospital::count());
+        $this->command->info('   Doctors:      ' . Doctor::count());
+        $this->command->info('   Appointments: ' . Appointment::count());
+        $this->command->info('   Payments:     ' . Payment::count());
+        $this->command->info('   Claims:       ' . Claim::count());
+        $this->command->info('   Disputes:     ' . Dispute::count());
+        $this->command->info('   Reviews:      ' . Review::count());
+        $this->command->info('   Notifications:' . Notification::count());
         $this->command->info('');
-        $this->command->info('🔑 Login Credentials:');
-        $this->command->info('   👑 System Admin:   admin@daktariconnect.co.ke   / Admin@1234');
-        $this->command->info('   🏥 Hospital Admin: hospital@daktariconnect.co.ke / Hospital@1234');
-        $this->command->info('   👤 Patient:        patient@daktariconnect.co.ke  / Patient@1234');
+        $this->command->info('🔑 Login:');
+        $this->command->info('   admin@daktariconnect.co.ke   / Admin@1234');
+        $this->command->info('   hospital@daktariconnect.co.ke / Hospital@1234');
+        $this->command->info('   patient@daktariconnect.co.ke  / Patient@1234');
         $this->command->info('');
     }
 }

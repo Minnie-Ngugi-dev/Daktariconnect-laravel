@@ -177,7 +177,7 @@ class MpesaController extends Controller
         }
     }
 
-    // WORKING CALLBACK - FIXED VERSION
+    // CALLBACK
     public function callback(Request $request)
     {
         // Log everything for debugging

@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite'
-import laravel from 'laravel-vite-plugin'
 import vue from '@vitejs/plugin-vue'
-import path from 'path'
+import laravel from 'laravel-vite-plugin'
 
 export default defineConfig({
     plugins: [
@@ -20,8 +19,17 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
-            '@': path.resolve(__dirname, './resources/js'),
-            vue: 'vue/dist/vue.esm-bundler.js',
+            '@': '/resources/js',
+        },
+    },
+    server: {
+        host: 'localhost',
+        port: 5173,
+        proxy: {
+            '/api': {
+                target: 'http://127.0.0.1:8000',
+                changeOrigin: true,
+            },
         },
     },
 })

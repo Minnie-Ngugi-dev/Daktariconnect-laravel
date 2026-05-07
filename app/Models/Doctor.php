@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Doctor extends Model
 {
     use HasFactory, SoftDeletes;
-
+// fillavle mass assignment protection
     protected $fillable = [
         'hospital_id','name','email','phone','specialty',
         'qualification','bio','avatar','schedule_days',
